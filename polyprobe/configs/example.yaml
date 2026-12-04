@@ -1,0 +1,36 @@
+# Perfil de um modelo-alvo. Todos os endpoints são OpenAI-compatíveis (vLLM, OpenRouter, Maritaca...).
+
+target:                      # modelo que está sendo perfilado
+  model: meta-llama/Llama-3.1-8B-Instruct
+  base_url: http://localhost:8000/v1
+  api_key: EMPTY
+  temperature: 0.7           # >0 para as 3 amostras medirem variância
+  max_tokens: 1024
+
+judge:                       # corrige respostas abertas (tradução, resumo, produção)
+  model: Qwen/Qwen2.5-7B-Instruct
+  base_url: http://localhost:8001/v1
+  api_key: EMPTY
+
+annotator: null              # anota o nível ADeLe; null = usa o judge
+
+modules: [linguagem, producao, conhecimento, raciocinio, codigo, memoria]
+
+pool_per_skill: 60           # candidatos anotados por habilidade
+items_per_level: 4           # itens escolhidos por nível ADeLe (1..5) → até 20 por habilidade
+samples: 3                   # respostas por item
+success_threshold: 7         # nota mínima do juiz (0-10) para contar acerto
+seed: 42
+concurrency: 8
+
+sandbox: docker              # docker | subprocess (subprocess roda código do modelo sem isolamento)
+sandbox_image: polyprobe-sandbox
+
+memoria:
+  lengths: [1000, 4000, 8000, 16000, 32000]   # tokens estimados; respeite o --max-model-len do vLLM
+  depths: [0.1, 0.5, 0.9]
+  trials: 3
+  haystack: wikitext         # wikitext | builtin
+
+out_dir: results/llama31_8b
+reference: null              # profile.json de outro modelo para o polígono tracejado

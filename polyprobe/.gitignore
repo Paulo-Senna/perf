@@ -1,0 +1,5 @@
+results/
+__pycache__/
+*.egg-info/
+venv/
+logs_*.txt

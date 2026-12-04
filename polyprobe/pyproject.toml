@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyprobe"
+version = "0.1.1"
+description = "Perfilamento modular de capacidades de LLMs (black-box)"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.30",
+    "datasets>=2.19",
+    "pyyaml",
+    "numpy",
+    "math-verify[antlr4_13_2]",
+]
+
+[project.scripts]
+polyprobe = "polyprobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

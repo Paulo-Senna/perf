@@ -1,0 +1,35 @@
+# Primeiro teste: Conhecimento + Raciocínio + Memória (correção 100% automática, sem juiz).
+# Alvo e anotador servidos pelo vLLM na Chineque, um de cada vez.
+
+target:
+  model: meta-llama/Llama-3.1-8B-Instruct
+  base_url: http://localhost:8000/v1
+  api_key: EMPTY
+  temperature: 0.7
+  max_tokens: 1024
+
+annotator:                   # anota o nível ADeLe (0-5) de cada questão
+  model: Qwen/Qwen2.5-7B-Instruct
+  base_url: http://localhost:8001/v1
+  api_key: EMPTY
+
+judge:                       # não é usado nestes 3 módulos (fica igual ao anotador)
+  model: Qwen/Qwen2.5-7B-Instruct
+  base_url: http://localhost:8001/v1
+  api_key: EMPTY
+
+modules: [conhecimento, raciocinio, memoria]
+
+pool_per_skill: 60
+items_per_level: 4
+samples: 3
+seed: 42
+concurrency: 8
+
+memoria:
+  lengths: [1000, 4000, 8000, 16000, 32000]
+  depths: [0.1, 0.5, 0.9]
+  trials: 3
+  haystack: wikitext
+
+out_dir: results/llama31_8b
